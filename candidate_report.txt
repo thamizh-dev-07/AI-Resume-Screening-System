@@ -1,0 +1,33 @@
+AI RESUME SCREENING REPORT
+Candidate Name: Thamizharasan .S
+Email: thamizharasanss2007@gmail.com
+Job Role: Python developer
+Resume Text: THAMIZHARASAN .S
+ thamizharasan@example.com | +91 90000 00000 | Kancheepuram, Tamil Nadu
+CAREER OBJECTIVE
+BCA student seeking an entry-level Python Developer opportunity. Interested in applying programming,
+database, and web development skills while learning to build practical software applications.
+EDUCATION
+Bachelor of Computer Applications (BCA) — SRM Institute of Science and Technology
+Expected Graduation: May 2027
+TECHNICAL SKILLS
+Programming: Python, Java
+Database: SQL
+Web: HTML, CSS
+Computer Science: Data Structures, Database Management, Computer Networks
+EXPERIENCE
+Fresher — No professional work experience yet.
+ACADEMIC PROJECT
+AI-Based Resume Screening and Job Eligibility Checker
+Developing a beginner-level web application using Python and Flask. The project accepts candidate
+details and a PDF resume, extracts PDF text, and compares candidate skills with job requirements.
+ADDITIONAL STRENGTHS
+Problem-solving  Communication  Teamwork  Willingness to learn
+Sample resume created for testing the PDF upload feature. Contact details are placeholders; replace them with
+accurate details before using this as a real resume.
+
+Matched Skills: ['python', 'java', 'sql', 'html', 'css']
+Missing Skills: ['javascript']
+Match Percentage: 83.33%
+Experience Status: Not Eligible
+Final Result: Candidate Not Selected

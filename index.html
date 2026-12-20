@@ -1,0 +1,151 @@
+h1 <!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening System</title>
+    
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #eaf0f8, #d5e3f5);
+            padding: 30px;
+        }
+
+        .container {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+margin-top: 20px;
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+    text-align: center;
+    color: #244b80;
+}
+
+p {
+    text-align: center;
+    color: #555;
+    font-size: 16px;
+}
+.result-box p {
+    text-align: left;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+
+.result-box {
+    background: #f8fafc;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+    border: 1px solid #dbe3ee;
+}
+.result-title {
+    color: #244b80;
+    text-align: center;
+    border-bottom: 2px solid #244b80;
+    padding-bottom: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border: 1px solid #244b80;
+    box-shadow: 0 0 5px rgba(36, 75, 128, 0.3);
+}
+label {
+    font-weight: bold;
+    color: #334155;
+    display: block;
+    margin-top: 5px;
+}
+
+        button {
+    background: #244b80;
+    color: white;
+    padding: 14px;
+    border: none;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+button:hover {
+    background: #16365f;
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Resume Screening & Job Eligibility Checker</h1>
+<p>Smartly analyze resumes and find the right candidates.</p>
+
+       <form action="/" method="POST" enctype="multipart/form-data">
+            <label>Candidate Name</label>
+            <input type="text" name="candidate_name" value="{{ request.form.get('candidate_name', '') }}" required>
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ request.form.get('email', '') }}" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" value="{{ request.form.get('phone', '') }}" required>
+            <label>Qualification</label>
+            <input type="text" name="qualification" value="{{ request.form.get('qualification', '') }}" required>
+
+           
+            <label>Upload Resume (PDF)</label>
+<input type="file" name="resume" accept=".pdf" required>
+
+            <label>Experience (Years)</label>
+            <input type="number" name="experience" value="{{ request.form.get('experience', '') }}" required>
+
+            <label>Job Role</label>
+            <input type="text" name="job_role" value="{{ request.form.get('job_role', '') }}" required>
+
+            <label>Required Experience (in years)</label>
+<input type="number" name="required_experience" value="{{ request.form.get('required_experience', '') }}" required>
+
+            <label>Job Description</label>
+            <textarea name="job_description" required>{{ request.form.get('job_description', '') }}</textarea>
+            <button type="submit">Screen Candidate</button>
+        </form>
+        {% if result %}
+        <div class="result-box">
+    <h2 class="result-title">Screening Result</h2>
+    <p><b>Resume Text:</b> {{ result.resume_text }}</p>
+
+    <p><b>Candidate Name:</b> {{ result.name }}</p>
+    <p><b>Email:</b> {{ result.email }}</p>
+    <p><b>Phone:</b> {{ result.phone }}</p>
+    <p><b>Qualification:</b> {{ result.qualification }}</p>
+    <p><b>Job Role:</b> {{ result.job_role }}</p>
+    <p><b>Matched Skills:</b> {{ result.matched_skills }}</p>
+    <p><b>Missing Skills:</b> {{ result.missing_skills }}</p>
+    <p><b>Match Percentage:</b> {{ result.match_percentage }}%</p>
+    <p><b>Experience Status:</b> {{ result.experience_status }}</p>
+
+    <h3>{{ result.final_result }}</h3>
+    <a href="/download">Download Screening Report</a>
+    </div>
+{% endif %}
+    </div>
+</body>
+</html>
